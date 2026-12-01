@@ -180,6 +180,21 @@ delta; original authorship kept):
 - `0ee12948b` (#69452) stops Triton %16 recompiles in prefill attention.
 - `ae5ded6f5` (#69666) public Gluon reinterpret API.
 
+**Backported 2026-12-01** (same rules: cherry-picked `-x`, no workflow
+files, verified against our delta):
+
+- `43b5a7585` (#70581) FP8 (E4M3) KV cache on Ampere/Ada. Touches our delta
+  files `nvidia/attention.py` and speculator_config; merged clean, our FP8
+  blocks verified intact afterwards.
+- `07ec84a56` (#70075) FlashInfer 0.7.6 (expert GEMM cubins, cf. the Rubin
+  note above).
+- `b85d60658` (#70342) batch-sharded sampling for Inkling 2. Touches
+  `nvidia/model.py`; merged clean, FP8 blocks intact.
+
+Skipped: `3acad5955` (#68598, XPU DSpark batch-sharded sampling) - XPU
+enablement touching shared communicator code, not relevant to the 5090
+target. Revisit at the real rebase.
+
 These four are backports, not a rebase: the merge-base stays `3146a9df4`,
 no `.github/workflows` content enters the branch, and the eventual rebase
 will skip them as already-applied.
