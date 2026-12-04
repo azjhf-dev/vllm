@@ -195,6 +195,12 @@ Skipped: `3acad5955` (#68598, XPU DSpark batch-sharded sampling) - XPU
 enablement touching shared communicator code, not relevant to the 5090
 target. Revisit at the real rebase.
 
+**Backported 2026-12-04**: `c98998bb4e` (#70200, SM100 decode attention
+mbarrier phase fix), `1d25624707` (#71190, warn on KV sharing across loop
+passes). Skipped `663027d9d9` (#67685, Inkling 2 Small on ROCm): different
+model + different vendor, large shared-test footprint; arrives at the real
+rebase.
+
 These four are backports, not a rebase: the merge-base stays `3146a9df4`,
 no `.github/workflows` content enters the branch, and the eventual rebase
 will skip them as already-applied.
